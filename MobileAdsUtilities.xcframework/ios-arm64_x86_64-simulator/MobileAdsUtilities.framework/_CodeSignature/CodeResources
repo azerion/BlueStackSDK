@@ -14,47 +14,47 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		L1jxBxVzF+D8AEfrAMH05pqp06M=
+		WSTcJ9sP9JYS8mOItgiwe4nnzqk=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		jDwBOcQyAtsnHcNRU3vljqtut98=
+		3O2k15qS4dKpsVWh0zfLaDBPbAs=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		k/CLDdND3gTlbgQNXSVN3MenEzY=
+		dxaP2chVo8c+7kF/P8G3dDObl9k=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		w9RYH72acBW0GT+QRyWnNqbkUTs=
+		3Rx12F77OAJdslF9aDri53F9NCo=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		k/CLDdND3gTlbgQNXSVN3MenEzY=
+		dxaP2chVo8c+7kF/P8G3dDObl9k=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		b2RyU1vhyifn0NF4Ft4WuBFLlpM=
+		Y7vOYRxKha7ipK2XH3Yt6HNuRs8=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		jDwBOcQyAtsnHcNRU3vljqtut98=
+		3O2k15qS4dKpsVWh0zfLaDBPbAs=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		NUKWc9hih0w3MUpBPD0rRpSDyuo=
+		LOdiFCAm5w8WLzue8jvc9er6utU=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		fFJHBUvuquG/PL6hV+f7ARiRSPc=
+		5KNLcftc8xPX0RUTvbjFx8Fxw/g=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		NUKWc9hih0w3MUpBPD0rRpSDyuo=
+		LOdiFCAm5w8WLzue8jvc9er6utU=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		vLG8DtJb/kRxJFKHXHOZ5lYHf8A=
+		gxpcX15T8DIUOegQvjAWnCGdalk=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -89,110 +89,110 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			jDwBOcQyAtsnHcNRU3vljqtut98=
+			3O2k15qS4dKpsVWh0zfLaDBPbAs=
 			</data>
 			<key>hash2</key>
 			<data>
-			af9yzO6CtH5GDbdS6GvasDSNJFnkPKWQmBVT6zIEOSg=
+			WSeQNL3+9g3yJu/+mLnTDB0NBG1qZRl25Ve14Qdp6ho=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			k/CLDdND3gTlbgQNXSVN3MenEzY=
+			dxaP2chVo8c+7kF/P8G3dDObl9k=
 			</data>
 			<key>hash2</key>
 			<data>
-			+TT/7DuyHVnY2KseERAtajekHvbwqlbk7VtRa2PdxrI=
+			+aN8neakaIxj64EFpiEZhbzGDwmnh1krdQEIi/zDC7k=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			w9RYH72acBW0GT+QRyWnNqbkUTs=
+			3Rx12F77OAJdslF9aDri53F9NCo=
 			</data>
 			<key>hash2</key>
 			<data>
-			ok7GqAXZsx9j4BIw/9IU4+4a3RBtG05Vmq1bG8Y7+8o=
+			MFsxdrcKno0l7GFuJZ7eA3Q+pe7+mKSX7Lz5FYj1Qnw=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			k/CLDdND3gTlbgQNXSVN3MenEzY=
+			dxaP2chVo8c+7kF/P8G3dDObl9k=
 			</data>
 			<key>hash2</key>
 			<data>
-			+TT/7DuyHVnY2KseERAtajekHvbwqlbk7VtRa2PdxrI=
+			+aN8neakaIxj64EFpiEZhbzGDwmnh1krdQEIi/zDC7k=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			b2RyU1vhyifn0NF4Ft4WuBFLlpM=
+			Y7vOYRxKha7ipK2XH3Yt6HNuRs8=
 			</data>
 			<key>hash2</key>
 			<data>
-			bkbuuIb34FIbuv7r79lVMmmh1y2dazBC6wVh7h7HDN8=
+			XZtPODFZLKQMtSPGotDi07s01dZM4Of8AHnGoLY7uyw=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			jDwBOcQyAtsnHcNRU3vljqtut98=
+			3O2k15qS4dKpsVWh0zfLaDBPbAs=
 			</data>
 			<key>hash2</key>
 			<data>
-			af9yzO6CtH5GDbdS6GvasDSNJFnkPKWQmBVT6zIEOSg=
+			WSeQNL3+9g3yJu/+mLnTDB0NBG1qZRl25Ve14Qdp6ho=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			NUKWc9hih0w3MUpBPD0rRpSDyuo=
+			LOdiFCAm5w8WLzue8jvc9er6utU=
 			</data>
 			<key>hash2</key>
 			<data>
-			5CnVHcceRm1PYsuP4omTaV8DqeGjD8mfNFZIhHmk2Uw=
+			+jVcCADLMIV1CeLct6ugKnVIomVkOcMUHANdOHQgIUk=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			fFJHBUvuquG/PL6hV+f7ARiRSPc=
+			5KNLcftc8xPX0RUTvbjFx8Fxw/g=
 			</data>
 			<key>hash2</key>
 			<data>
-			Wy2hqxUyPWzVlxURq9QQY8jxaoKtc224FC4Fh9Z8QMw=
+			N0ZHTX4jX46m+hB/R0hfvboY14ypgfaYf4UWL1O/io4=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			NUKWc9hih0w3MUpBPD0rRpSDyuo=
+			LOdiFCAm5w8WLzue8jvc9er6utU=
 			</data>
 			<key>hash2</key>
 			<data>
-			5CnVHcceRm1PYsuP4omTaV8DqeGjD8mfNFZIhHmk2Uw=
+			+jVcCADLMIV1CeLct6ugKnVIomVkOcMUHANdOHQgIUk=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			vLG8DtJb/kRxJFKHXHOZ5lYHf8A=
+			gxpcX15T8DIUOegQvjAWnCGdalk=
 			</data>
 			<key>hash2</key>
 			<data>
-			wCGrNp5oL5jx0SecZGBchR02zlucDFjrMzRjUE6/obQ=
+			MLMzHdghXSW5L3v94C954WG9QKdIOW7HLtr9xRif21g=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
