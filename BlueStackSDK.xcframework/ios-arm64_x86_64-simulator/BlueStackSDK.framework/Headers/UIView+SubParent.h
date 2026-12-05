@@ -18,6 +18,14 @@ NS_ASSUME_NONNULL_BEGIN
 ///   - skipTagless: Whether to skip tagless views or not
 - (void)addSubstituteParent:(UIView *)newParent skipTaglessViews:(BOOL)skipTagless;
 
+/// Adds given view to parent view with same size
+/// - Parameters:
+///   - childView: Chid view to be added
+- (void)addChildView:(UIView *)childView;
+
+/// Resets the view by removing all of its subviews
+- (void)resetView;
+
 @end
 
 NS_ASSUME_NONNULL_END

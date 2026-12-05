@@ -23,6 +23,10 @@ FOUNDATION_EXPORT const unsigned char BlueStackSDKVersionString[];
 #import <BlueStackSDK/Preference.h>
 #import <BlueStackSDK/Protocols.h>
 #import <BlueStackSDK/NativeObject.h>
+#import <BlueStackSDK/NativeObjectListener.h>
+#import <BlueStackSDK/NativeObjectListenerAdapter.h>
+#import <BlueStackSDK/NativeObjectConverter.h>
+#import <BlueStackSDK/UIView+SubParent.h>
 #import <BlueStackSDK/AdErrorCode.h>
 #import <BlueStackSDK/AdError.h>
 #import <BlueStackSDK/SDKDependencyProvider.h>

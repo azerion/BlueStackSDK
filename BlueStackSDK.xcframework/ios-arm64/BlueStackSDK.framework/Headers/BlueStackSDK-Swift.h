@@ -767,6 +767,29 @@ SWIFT_PROTOCOL("_TtP12BlueStackSDK19MediationAdDelegate_")
 - (void)onAdClicked;
 @end
 
+@class NSDecimalNumber;
+enum MediationAdValuePrecision : NSInteger;
+/// Revenue earned for a single ad impression, as reported by the mediated network.
+SWIFT_CLASS("_TtC12BlueStackSDK16MediationAdValue")
+@interface MediationAdValue : NSObject
+/// The value in whole currency units (not micros).
+@property (nonatomic, readonly, strong) NSDecimalNumber * _Nonnull value;
+/// ISO 4217 currency code, e.g. “USD”.
+@property (nonatomic, readonly, copy) NSString * _Nonnull currencyCode;
+@property (nonatomic, readonly) enum MediationAdValuePrecision precision;
+- (nonnull instancetype)initWithValue:(NSDecimalNumber * _Nonnull)value currencyCode:(NSString * _Nonnull)currencyCode precision:(enum MediationAdValuePrecision)precision OBJC_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+/// How reliable a reported ad value is.
+typedef SWIFT_ENUM(NSInteger, MediationAdValuePrecision, open) {
+  MediationAdValuePrecisionUnknown = 0,
+  MediationAdValuePrecisionEstimated = 1,
+  MediationAdValuePrecisionPublisherProvided = 2,
+  MediationAdValuePrecisionPrecise = 3,
+};
+
 @class PartnerSDKInfo;
 @class MediationAppOpenAdConfiguration;
 @protocol MediationAppOpenAd;
@@ -867,6 +890,45 @@ SWIFT_PROTOCOL("_TtP12BlueStackSDK31MediationInterstitialAdDelegate_")
 - (void)onAdDismiss;
 @end
 
+@protocol MediationNativeAdDelegate;
+@class UIImage;
+SWIFT_PROTOCOL("_TtP12BlueStackSDK17MediationNativeAd_")
+@protocol MediationNativeAd <MediationAd>
+@property (nonatomic, weak) id <MediationNativeAdDelegate> _Nullable mediationAdDelegate;
+@property (nonatomic, readonly, copy) NSString * _Nullable title;
+@property (nonatomic, readonly, copy) NSString * _Nullable body;
+@property (nonatomic, readonly, copy) NSString * _Nullable advertiser;
+@property (nonatomic, readonly, copy) NSString * _Nullable callToAction;
+@property (nonatomic, readonly, copy) NSString * _Nullable price;
+@property (nonatomic, readonly, copy) NSString * _Nullable iconUrl;
+@property (nonatomic, readonly, copy) NSString * _Nullable coverImageUrl;
+@property (nonatomic, readonly, strong) NSDecimalNumber * _Nullable starRating;
+@property (nonatomic, readonly) BOOL hasVideoContent;
+/// Registers the publisher’s views with the network. <code>assetViews</code> is keyed by <code>NativeAdAssetNames</code>;
+/// a key is missing when the publisher has no such view (e.g. no media container for layouts without a cover).
+- (void)registerForViewInteractionWithContainer:(UIView * _Nonnull)container assetViews:(NSDictionary<NSString *, UIView *> * _Nonnull)assetViews;
+@optional
+/// The decoded icon, when the network already has it; used before downloading <code>iconUrl</code>.
+@property (nonatomic, readonly, strong) UIImage * _Nullable iconImage;
+/// Defaults to <code>.appInstall</code> when not implemented.
+@property (nonatomic, readonly) DisplayType displayType;
+/// The network’s own AdChoices view, for networks that don’t render it themselves.
+@property (nonatomic, readonly, strong) UIView * _Nullable adChoicesView;
+@end
+
+SWIFT_CLASS("_TtC12BlueStackSDK30MediationNativeAdConfiguration")
+@interface MediationNativeAdConfiguration : MediationAdConfiguration
+@property (nonatomic, readonly) PreferredAdChoicePosition adChoicesPosition;
+- (nonnull instancetype)initWithAdChoicesPosition:(PreferredAdChoicePosition)adChoicesPosition timeoutInMillis:(NSInteger)timeoutInMillis serverParameters:(NSDictionary<NSString *, NSString *> * _Nonnull)serverParameters localParameters:(NSDictionary<NSString *, id> * _Nullable)localParameters mediationPrivacyState:(MediationPrivacyState * _Nullable)mediationPrivacyState OBJC_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)initWithServerParameters:(NSDictionary<NSString *, NSString *> * _Nonnull)serverParameters timeoutInMillis:(NSInteger)timeoutInMillis localParameters:(NSDictionary<NSString *, id> * _Nullable)localParameters mediationPrivacyState:(MediationPrivacyState * _Nullable)mediationPrivacyState biddingAdConfigurations:(NSArray<BiddingAdConfiguration *> * _Nullable)biddingAdConfigurations SWIFT_UNAVAILABLE;
+@end
+
+SWIFT_PROTOCOL("_TtP12BlueStackSDK25MediationNativeAdDelegate_")
+@protocol MediationNativeAdDelegate <MediationAdDelegate>
+- (void)onAdImpression;
+- (void)onAdPaid:(MediationAdValue * _Nonnull)value;
+@end
+
 SWIFT_CLASS("_TtC12BlueStackSDK21MediationPrivacyState")
 @interface MediationPrivacyState : NSObject
 @property (nonatomic, readonly) BOOL isGDPRApplies;
@@ -939,6 +1001,25 @@ SWIFT_CLASS_NAMED("MobileAds")
 /// <code>Bool</code> value indicating if MobileAds has finished initializating.
 - (BOOL)isInitialized SWIFT_WARN_UNUSED_RESULT;
 - (void)setDebugModeEnabled:(BOOL)enabled;
+@end
+
+/// Keys of the asset views passed to <code>MediationNativeAd.registerForViewInteraction(container:assetViews:)</code>.
+SWIFT_CLASS("_TtC12BlueStackSDK18NativeAdAssetNames")
+@interface NativeAdAssetNames : NSObject
+/// The label showing the ad’s title.
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull title;)
++ (NSString * _Nonnull)title SWIFT_WARN_UNUSED_RESULT;
+/// Where the network renders its media (main image or video).
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull mediaContainer;)
++ (NSString * _Nonnull)mediaContainer SWIFT_WARN_UNUSED_RESULT;
+/// The publisher’s clickable view.
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull callToAction;)
++ (NSString * _Nonnull)callToAction SWIFT_WARN_UNUSED_RESULT;
+/// The image view showing the ad’s icon.
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull icon;)
++ (NSString * _Nonnull)icon SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
 SWIFT_CLASS("_TtC12BlueStackSDK14PartnerSDKInfo")

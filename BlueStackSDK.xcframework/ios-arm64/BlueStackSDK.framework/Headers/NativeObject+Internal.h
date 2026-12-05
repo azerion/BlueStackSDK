@@ -9,6 +9,7 @@
 #import "NativeObject.h"
 #import "CrossPlatformNativeAd.h"
 #import "NativeAdViewProvider.h"
+#import "NativeObjectListener.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -33,12 +34,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, weak) id<CrossPlatformNativeAd> delegate;
 @property (nonatomic, weak, nullable) id<NativeAdViewProvider> nativeAdViewProvider;
 @property (nonatomic, assign) BOOL cutomizableBadge;
-@property (nonatomic, copy) void (^registreBlock)(UIView *view, UIViewController *viewController, UIView *clickableView);
-@property (nonatomic, copy) void (^registerViewForInteraction)(UIView *view, UIView *mediaView, UIImageView *iconImageView, UIViewController *viewController, UIView *clickableView);
+@property (nonatomic, weak, nullable) id<NativeObjectListener> nativeObjectListener;
 
 -(BOOL)updateBadgeTitle:(NSString*)newTitle;
-
-- (nullable UIView *)getMediaView;
 
 @end
 
