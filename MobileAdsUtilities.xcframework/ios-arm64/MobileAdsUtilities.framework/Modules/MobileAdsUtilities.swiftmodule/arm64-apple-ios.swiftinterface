@@ -10,6 +10,121 @@ import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 import os
+public protocol HTTPRequestPath {
+  static var serverHostUrl: Foundation.URL { get }
+  var relativePath: Swift.String { get }
+}
+extension MobileAdsUtilities.HTTPRequestPath {
+  public var url: Foundation.URL? {
+    get
+  }
+}
+public protocol HTTPRequestBody : Swift.Encodable {
+  var content: [(key: Swift.String, value: Swift.String?)] { get }
+}
+public class UserAgentUtils {
+  public init()
+  public func getUserAgent(completion: @escaping (Swift.Result<Swift.String, any Swift.Error>) -> Swift.Void)
+  public func getUserAgentFromSystemInfo() -> Swift.String
+  @objc deinit
+}
+extension Foundation.UserDefaults {
+  public static func managed() -> Foundation.UserDefaults
+}
+public struct HTTPRequest {
+  public typealias Headers = [Swift.String : Swift.String]
+  public var method: MobileAdsUtilities.HTTPRequest.Method
+  public var path: any MobileAdsUtilities.HTTPRequestPath
+  public var headers: MobileAdsUtilities.HTTPRequest.Headers?
+  public init(method: MobileAdsUtilities.HTTPRequest.Method, requestPath: any MobileAdsUtilities.HTTPRequestPath, headers: MobileAdsUtilities.HTTPRequest.Headers? = nil)
+}
+extension MobileAdsUtilities.HTTPRequest {
+  public enum Method {
+    case get
+    case post(any MobileAdsUtilities.HTTPRequestBody)
+  }
+}
+extension MobileAdsUtilities.HTTPRequest {
+  public var requestBody: (any MobileAdsUtilities.HTTPRequestBody)? {
+    get
+  }
+}
+extension MobileAdsUtilities.HTTPRequest.Method {
+  public var httpMethod: Swift.String {
+    get
+  }
+}
+extension Swift.String {
+  public var trimmingWhitespacesAndNewLines: Swift.String {
+    get
+  }
+  public var trimmedAndEscaped: Swift.String {
+    get
+  }
+}
+public class HTTPClient {
+  public typealias RequestHeaders = MobileAdsUtilities.HTTPRequest.Headers
+  public typealias ResponseHeaders = MobileAdsUtilities.HTTPResponse<MobileAdsUtilities.HTTPEmptyResponseBody>.Headers
+  public typealias Completion<Value> = (MobileAdsUtilities.HTTPResponse<Value>.Result) -> Swift.Void where Value : MobileAdsUtilities.HTTPResponseBody
+  public init(requestTimeout: Foundation.TimeInterval, session: Foundation.URLSession, operationDispatcher: MobileAdsUtilities.OperationDispatcher)
+  convenience public init(requestTimeout: Foundation.TimeInterval)
+  public func send<Value>(_ request: MobileAdsUtilities.HTTPRequest, completion: MobileAdsUtilities.HTTPClient.Completion<Value>?) where Value : MobileAdsUtilities.HTTPResponseBody
+  @objc deinit
+}
+extension MobileAdsUtilities.HTTPClient {
+  public enum RequestHeader : Swift.String {
+    case userAgent
+    case expire
+    public init?(rawValue: Swift.String)
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public enum ResponseHeader : Swift.String {
+    case date
+    case expire
+    case contentType
+    case lastModified
+    public init?(rawValue: Swift.String)
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+}
+extension Swift.Result {
+  public var value: Success? {
+    get
+  }
+  public var error: Failure? {
+    get
+  }
+}
+@objc public protocol TimeoutControllerDelegate : ObjectiveC.NSObjectProtocol {
+  @objc(onAdLoadTimeout) func onTimeout()
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers public class TimeoutController : ObjectiveC.NSObject {
+  @objc weak public var delegate: (any MobileAdsUtilities.TimeoutControllerDelegate)?
+  @objc convenience public init(timeoutInSeconds: Foundation.TimeInterval, delegate: (any MobileAdsUtilities.TimeoutControllerDelegate)? = nil)
+  @objc public func start()
+  @objc public func stop()
+  @objc public func isTimeout() -> Swift.Bool
+  @objc deinit
+}
+public class ErrorResponse {
+  public var code: Swift.Int? {
+    get
+  }
+  public var message: Swift.String? {
+    get
+  }
+  public init(code: Swift.Int? = nil, message: Swift.String? = nil)
+  @objc deinit
+}
+@objc public protocol UserAgentProviderProtocol {
+  @objc func getUserAgent() -> Swift.String
+}
 extension Foundation.Date {
   public func expireHeaderFormated() -> Swift.String
   public static func date(from expireHeaderFormatedString: Swift.String) -> Foundation.Date?
@@ -194,127 +309,12 @@ extension Foundation.HTTPURLResponse : MobileAdsUtilities.HTTPResponseType {
   @objc override dynamic public init()
   @objc deinit
 }
-public protocol HTTPRequestPath {
-  static var serverHostUrl: Foundation.URL { get }
-  var relativePath: Swift.String { get }
-}
-extension MobileAdsUtilities.HTTPRequestPath {
-  public var url: Foundation.URL? {
-    get
-  }
-}
-public protocol HTTPRequestBody : Swift.Encodable {
-  var content: [(key: Swift.String, value: Swift.String?)] { get }
-}
-public class UserAgentUtils {
-  public init()
-  public func getUserAgent(completion: @escaping (Swift.Result<Swift.String, any Swift.Error>) -> Swift.Void)
-  public func getUserAgentFromSystemInfo() -> Swift.String
-  @objc deinit
-}
-extension Foundation.UserDefaults {
-  public static func managed() -> Foundation.UserDefaults
-}
-public struct HTTPRequest {
-  public typealias Headers = [Swift.String : Swift.String]
-  public var method: MobileAdsUtilities.HTTPRequest.Method
-  public var path: any MobileAdsUtilities.HTTPRequestPath
-  public var headers: MobileAdsUtilities.HTTPRequest.Headers?
-  public init(method: MobileAdsUtilities.HTTPRequest.Method, requestPath: any MobileAdsUtilities.HTTPRequestPath, headers: MobileAdsUtilities.HTTPRequest.Headers? = nil)
-}
-extension MobileAdsUtilities.HTTPRequest {
-  public enum Method {
-    case get
-    case post(any MobileAdsUtilities.HTTPRequestBody)
-  }
-}
-extension MobileAdsUtilities.HTTPRequest {
-  public var requestBody: (any MobileAdsUtilities.HTTPRequestBody)? {
-    get
-  }
-}
-extension MobileAdsUtilities.HTTPRequest.Method {
-  public var httpMethod: Swift.String {
-    get
-  }
-}
-extension Swift.String {
-  public var trimmingWhitespacesAndNewLines: Swift.String {
-    get
-  }
-  public var trimmedAndEscaped: Swift.String {
-    get
-  }
-}
-public class HTTPClient {
-  public typealias RequestHeaders = MobileAdsUtilities.HTTPRequest.Headers
-  public typealias ResponseHeaders = MobileAdsUtilities.HTTPResponse<MobileAdsUtilities.HTTPEmptyResponseBody>.Headers
-  public typealias Completion<Value> = (MobileAdsUtilities.HTTPResponse<Value>.Result) -> Swift.Void where Value : MobileAdsUtilities.HTTPResponseBody
-  public init(requestTimeout: Foundation.TimeInterval, session: Foundation.URLSession, operationDispatcher: MobileAdsUtilities.OperationDispatcher)
-  convenience public init(requestTimeout: Foundation.TimeInterval)
-  public func send<Value>(_ request: MobileAdsUtilities.HTTPRequest, completion: MobileAdsUtilities.HTTPClient.Completion<Value>?) where Value : MobileAdsUtilities.HTTPResponseBody
-  @objc deinit
-}
-extension MobileAdsUtilities.HTTPClient {
-  public enum RequestHeader : Swift.String {
-    case userAgent
-    case expire
-    public init?(rawValue: Swift.String)
-    public typealias RawValue = Swift.String
-    public var rawValue: Swift.String {
-      get
-    }
-  }
-  public enum ResponseHeader : Swift.String {
-    case date
-    case expire
-    case contentType
-    case lastModified
-    public init?(rawValue: Swift.String)
-    public typealias RawValue = Swift.String
-    public var rawValue: Swift.String {
-      get
-    }
-  }
-}
-extension Swift.Result {
-  public var value: Success? {
-    get
-  }
-  public var error: Failure? {
-    get
-  }
-}
-@objc public protocol TimeoutControllerDelegate : ObjectiveC.NSObjectProtocol {
-  @objc(onAdLoadTimeout) func onTimeout()
-}
-@objc @_hasMissingDesignatedInitializers @objcMembers public class TimeoutController : ObjectiveC.NSObject {
-  @objc weak public var delegate: (any MobileAdsUtilities.TimeoutControllerDelegate)?
-  @objc convenience public init(timeoutInSeconds: Foundation.TimeInterval, delegate: (any MobileAdsUtilities.TimeoutControllerDelegate)? = nil)
-  @objc public func start()
-  @objc public func stop()
-  @objc public func isTimeout() -> Swift.Bool
-  @objc deinit
-}
-public class ErrorResponse {
-  public var code: Swift.Int? {
-    get
-  }
-  public var message: Swift.String? {
-    get
-  }
-  public init(code: Swift.Int? = nil, message: Swift.String? = nil)
-  @objc deinit
-}
-@objc public protocol UserAgentProviderProtocol {
-  @objc func getUserAgent() -> Swift.String
-}
-extension MobileAdsUtilities.LogLevel : Swift.Equatable {}
-extension MobileAdsUtilities.LogLevel : Swift.Hashable {}
-extension MobileAdsUtilities.LogLevel : Swift.RawRepresentable {}
 extension MobileAdsUtilities.HTTPClient.RequestHeader : Swift.Equatable {}
 extension MobileAdsUtilities.HTTPClient.RequestHeader : Swift.Hashable {}
 extension MobileAdsUtilities.HTTPClient.RequestHeader : Swift.RawRepresentable {}
 extension MobileAdsUtilities.HTTPClient.ResponseHeader : Swift.Equatable {}
 extension MobileAdsUtilities.HTTPClient.ResponseHeader : Swift.Hashable {}
 extension MobileAdsUtilities.HTTPClient.ResponseHeader : Swift.RawRepresentable {}
+extension MobileAdsUtilities.LogLevel : Swift.Equatable {}
+extension MobileAdsUtilities.LogLevel : Swift.Hashable {}
+extension MobileAdsUtilities.LogLevel : Swift.RawRepresentable {}

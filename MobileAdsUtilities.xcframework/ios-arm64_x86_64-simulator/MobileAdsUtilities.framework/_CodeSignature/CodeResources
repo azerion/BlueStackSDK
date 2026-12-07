@@ -18,7 +18,7 @@
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		Opp3pQ0XOlvBD85vfxfxWioZhlo=
+		9kkGPgE9vKyTHXZfoJ+807fp1Cc=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -34,11 +34,11 @@
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		MXLDoZZed8QnSa1NB9CqrRNMK9g=
+		E3LEtIOJVqdBP81PGPHefpkIWGQ=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		Opp3pQ0XOlvBD85vfxfxWioZhlo=
+		9kkGPgE9vKyTHXZfoJ+807fp1Cc=
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -54,7 +54,7 @@
 		</data>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		cti7y6BzS0TCvM8erWFs5g6Y+tQ=
+		L5KLzfuHZ+tO072rF0KhMgeUzFw=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -89,11 +89,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			Opp3pQ0XOlvBD85vfxfxWioZhlo=
+			9kkGPgE9vKyTHXZfoJ+807fp1Cc=
 			</data>
 			<key>hash2</key>
 			<data>
-			uwA4uW/7VcCrgfhsJ9aO1gav2Xt9x23SbVdRHkYTlzY=
+			f+dxEIq2r8QriktvGcdpLALmeQAjOrsOhM4VLmJcppI=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
@@ -133,22 +133,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			MXLDoZZed8QnSa1NB9CqrRNMK9g=
+			E3LEtIOJVqdBP81PGPHefpkIWGQ=
 			</data>
 			<key>hash2</key>
 			<data>
-			h3qLboTtoV6XRTCZwbRUjHtsRjSW7YcHs/CDOR+zad8=
+			EQ+UngzRBI1Xr8mi+fAXbkRUzsqH0g1D7bpdw3Li6Rs=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			Opp3pQ0XOlvBD85vfxfxWioZhlo=
+			9kkGPgE9vKyTHXZfoJ+807fp1Cc=
 			</data>
 			<key>hash2</key>
 			<data>
-			uwA4uW/7VcCrgfhsJ9aO1gav2Xt9x23SbVdRHkYTlzY=
+			f+dxEIq2r8QriktvGcdpLALmeQAjOrsOhM4VLmJcppI=
 			</data>
 		</dict>
 		<key>Modules/MobileAdsUtilities.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
@@ -188,11 +188,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			cti7y6BzS0TCvM8erWFs5g6Y+tQ=
+			L5KLzfuHZ+tO072rF0KhMgeUzFw=
 			</data>
 			<key>hash2</key>
 			<data>
-			91vc7/b70dYATYOWXePfBMNzviuZY/1PYqjy2xgjJe0=
+			vMgIjWh5h5ZhfR3rUHcCdxZqFmK8HYS6JW7DD7FMdKM=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

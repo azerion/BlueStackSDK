@@ -36,6 +36,11 @@ extern BannerAdSize const kBannerAdSizeDynamicLeaderboard; //Landscape Banner ip
 extern BannerAdSize const kBannerAdSizeMediumRectangle; //Square Banner 300 x 250
 
 /**
+ Key of the MediationPrivacyState object in the parameters passed to -initWithParameters:
+ */
+FOUNDATION_EXPORT NSString * const kAdsAdapterMediationPrivacyStateKey;
+
+/**
  AdsAdapter is an abstract class that allow communication between the SDK and any Ads server
  */
 
