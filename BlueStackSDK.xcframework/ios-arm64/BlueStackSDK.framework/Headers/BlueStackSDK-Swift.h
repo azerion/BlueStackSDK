@@ -1038,13 +1038,13 @@ SWIFT_CLASS("_TtC12BlueStackSDK22PerfMediationAppOpenAd")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
+@interface PerfMediationAppOpenAd (SWIFT_EXTENSION(BlueStackSDK)) <MediationAppOpenAd>
+- (void)showFrom:(UIViewController * _Nonnull)viewController;
+@end
+
 @class AdCreativeEvent;
 @interface PerfMediationAppOpenAd (SWIFT_EXTENSION(BlueStackSDK)) <AdCreativeEventDelegate>
 - (void)onEvent:(AdCreativeEvent * _Nonnull)adCreativeEvent;
-@end
-
-@interface PerfMediationAppOpenAd (SWIFT_EXTENSION(BlueStackSDK)) <MediationAppOpenAd>
-- (void)showFrom:(UIViewController * _Nonnull)viewController;
 @end
 
 SWIFT_CLASS("_TtC12BlueStackSDK23PerfMediationRewardedAd")

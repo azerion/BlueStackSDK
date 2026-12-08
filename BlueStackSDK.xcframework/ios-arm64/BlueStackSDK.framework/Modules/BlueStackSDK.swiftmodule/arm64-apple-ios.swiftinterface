@@ -162,203 +162,25 @@ extension BlueStackSDK_Private.ServerURLConnection : @retroactive MobileAdsUtili
   @objc(didLoadAppOpenAd:) func onAdLoaded(_ ad: BlueStackSDK.AppOpenAd)
   @objc(appOpenAd:didFailedToLoadWithError:) func onAdFailedToLoad(_ ad: BlueStackSDK.AppOpenAd, _ error: any Swift.Error)
 }
-@_hasMissingDesignatedInitializers @objc(BLSRewardedAd) final public class RewardedAd : ObjectiveC.NSObject, BlueStackSDK.FullScreenDisplayableAd {
-  @objc final public var isReady: Swift.Bool {
-    @objc get
-  }
-  @objc final public var placementID: Swift.String {
-    get
-  }
-  @objc final public var viewController: UIKit.UIViewController?
-  @objc final public var delegate: (any BlueStackSDK.RewardedAdDelegate)?
-  @objc final public var fullScreenDelegate: (any BlueStackSDK.FullScreenDelegate)?
-  @objc convenience public init(placementID: Swift.String)
-  @objc final public func load(requestOptions: BlueStackSDK.RequestOptions?)
-  @objc final public func load()
-  @objc final public func show(fromRootViewController rootViewController: UIKit.UIViewController?)
+@objc @_hasMissingDesignatedInitializers @objcMembers public class PerfMediationAppOpenAd : ObjectiveC.NSObject {
+  @objc public var mediationAdDelegate: (any BlueStackSDK.MediationAppOpenAdDelegate)?
   @objc deinit
 }
-@objc public enum Gender : Swift.Int {
-  case unknown
-  case male
-  case female
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
+extension BlueStackSDK.PerfMediationAppOpenAd : BlueStackSDK.MediationAppOpenAd {
+  @objc dynamic public func show(from viewController: UIKit.UIViewController)
 }
-@objc @objcMembers public class RequestOptions : ObjectiveC.NSObject {
-  public var age: Swift.Int?
-  @objc public var location: CoreLocation.CLLocation?
-  public var gender: BlueStackSDK.Gender?
-  @objc public var keyword: Swift.String?
-  @objc public var contentUrl: Swift.String?
-  @objc public var consentFlag: Swift.Int
-  public init(age: Swift.Int? = nil, location: CoreLocation.CLLocation? = nil, gender: BlueStackSDK.Gender? = nil, keyword: Swift.String? = nil, contentUrl: Swift.String? = nil, consentFlag: Swift.Int = 0)
-  @objc public init(age: Foundation.NSNumber?, location: CoreLocation.CLLocation?, gender: BlueStackSDK.Gender, keyword: Swift.String?, contentUrl: Swift.String?)
+extension BlueStackSDK.PerfMediationAppOpenAd : AdRenderKit.AdCreativeEventDelegate {
+  @objc dynamic public func onEvent(_ adCreativeEvent: AdRenderKit.AdCreativeEvent)
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers public class PerfMediationRewardedAd : ObjectiveC.NSObject {
+  @objc public var mediationAdDelegate: (any BlueStackSDK.MediationRewardedAdDelegate)?
   @objc deinit
 }
-public typealias InitializationCompletionHandler = (BlueStackSDK.InitializationStatus) -> Swift.Void
-@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(BLSMobileAds) final public class MobileAds : ObjectiveC.NSObject {
-  @objc public static func sharedInstance() -> BlueStackSDK.MobileAds
-  @objc final public func getVersion() -> Swift.String
-  @objc final public var initializationStatus: BlueStackSDK.InitializationStatus {
-    @objc get
-  }
-  @objc final public func initialize(appID: Swift.String, completion: @escaping BlueStackSDK.InitializationCompletionHandler)
-  @objc final public func isInitialized() -> Swift.Bool
-  @objc(setDebugModeEnabled:) final public func setDebugMode(enabled: Swift.Bool)
-  @objc deinit
+extension BlueStackSDK.PerfMediationRewardedAd : BlueStackSDK.MediationRewardedAd {
+  @objc dynamic public func show(from viewController: UIKit.UIViewController)
 }
-@objc public protocol MediationInterstitialAd : BlueStackSDK.MediationAd {
-  @objc weak var mediationAdDelegate: (any BlueStackSDK.MediationInterstitialAdDelegate)? { get set }
-  @objc func show(from viewController: UIKit.UIViewController)
-}
-public typealias MediationAppOpenAdLoadCompletionHandler = ((any BlueStackSDK.MediationAppOpenAd)?, (any Swift.Error)?) -> Swift.Void
-public typealias MediationRewardedAdLoadCompletionHandler = ((any BlueStackSDK.MediationRewardedAd)?, (any Swift.Error)?) -> Swift.Void
-@objc public protocol MediationAdapter : ObjectiveC.NSObjectProtocol {
-  @objc func getPartnerSDKVersion() -> BlueStackSDK.PartnerSDKInfo
-  @objc func getAdapterVersion() -> Swift.String
-  @objc(loadAppOpenAdForMediationAppOpenAdConfiguration:completionHandler:) optional func loadAppOpenAd(for mediationAppOpenAdConfiguration: BlueStackSDK.MediationAppOpenAdConfiguration, completionHandler: @escaping BlueStackSDK.MediationAppOpenAdLoadCompletionHandler)
-  @objc(loadRewardedAdForMediationRewardedAdConfiguration:completionHandler:) optional func loadRewardedAd(for mediationRewardedAdConfiguration: BlueStackSDK.MediationRewardedAdConfiguration, completionHandler: @escaping BlueStackSDK.MediationRewardedAdLoadCompletionHandler)
-}
-public protocol MediationAdLoadDelegate : AnyObject {
-  func onSuccess(_ mediationAd: any BlueStackSDK.MediationAd)
-  func onFailure(_ error: any Swift.Error)
-}
-@objc public protocol MediationAd : ObjectiveC.NSObjectProtocol {
-}
-@_hasMissingDesignatedInitializers public class BidResponseInfo {
-  final public let timeoutInMillis: Swift.Int?
-  final public let startTimestamp: Swift.Int64
-  final public let endTimestamp: Swift.Int64
-  @objc deinit
-}
-@_hasMissingDesignatedInitializers final public class BidResponseSuccessInfo : BlueStackSDK.BidResponseInfo {
-  final public let bids: [BlueStackSDK.Bid]
-  final public let adLoader: (any BlueStackSDK.BiddingMediationAdLoader)?
-  public init(bids: [BlueStackSDK.Bid], adLoader: (any BlueStackSDK.BiddingMediationAdLoader)?, timeoutInMillis: Swift.Int?, startTimestamp: Swift.Int64, endTimestamp: Swift.Int64)
-  @objc deinit
-}
-@_hasMissingDesignatedInitializers final public class BidResponseFailureInfo : BlueStackSDK.BidResponseInfo {
-  public struct ErrorCode {
-    public static let timeoutErrorCode: Swift.Int
-    public static let noBidErrorCode: Swift.Int
-  }
-  final public let error: any Swift.Error
-  final public let errorCode: Swift.Int
-  public init(error: any Swift.Error, errorCode: Swift.Int, timeoutInMillis: Swift.Int?, startTimestamp: Swift.Int64, endTimestamp: Swift.Int64)
-  @objc deinit
-}
-@objc(BLSMediationReward) public class MediationReward : ObjectiveC.NSObject {
-  @objc final public let amount: Foundation.NSNumber?
-  @objc final public let type: Swift.String?
-  public init(amount: Foundation.NSNumber?, type: Swift.String?)
-  @objc deinit
-}
-@objc public protocol MediationRewardedAdDelegate : BlueStackSDK.MediationAdDelegate {
-  @objc func onAdDisplay()
-  @objc func onAdFailedToDisplay(error: any Swift.Error)
-  @objc func onAdDismiss()
-  @objc func onRewardEarned(reward: BlueStackSDK.MediationReward?)
-}
-public class BidRequest {
-  public enum ParamKeys {
-    public static let CONTENT_URL: Swift.String
-    public static let BANNER_AD_SIZE: Swift.String
-    public static let SUPPLY_CHAIN: Swift.String
-    public static let AD_LOAD_SERVICE: Swift.String
-  }
-  final public let placementID: Swift.String
-  final public let adFormat: BlueStackSDK.AdFormat
-  final public let privacy: BlueStackSDK.MediationPrivacyState?
-  final public let params: [Swift.String : Any]?
-  public init(placementID: Swift.String, adFormat: BlueStackSDK.AdFormat, privacy: BlueStackSDK.MediationPrivacyState? = nil, params: [Swift.String : Any]? = nil)
-  @objc deinit
-}
-extension BlueStackSDK.BidRequest {
-  public var contentUrl: Swift.String? {
-    get
-  }
-  public var supplyChain: Swift.String? {
-    get
-  }
-  public var bannerAdSize: CoreFoundation.CGSize? {
-    get
-  }
-  public var adLoadService: BlueStackSDK.AdLoadService? {
-    get
-  }
-}
-@objc @_inheritsConvenienceInitializers @objcMembers public class MediationRewardedAdConfiguration : BlueStackSDK.MediationAdConfiguration {
-  @objc override public init(serverParameters: [Swift.String : Swift.String], timeoutInMillis: Swift.Int, localParameters: [Swift.String : Any]?, mediationPrivacyState: BlueStackSDK.MediationPrivacyState? = nil, biddingAdConfigurations: [BlueStackSDK.BiddingAdConfiguration]? = nil)
-  @objc deinit
-}
-public class BidPrice {
-  final public let value: Swift.Double
-  final public let currency: Swift.String
-  public init(value: Swift.Double, currency: Swift.String)
-  @objc deinit
-}
-@objc public protocol MediationRewardedAd : BlueStackSDK.MediationAd {
-  @objc weak var mediationAdDelegate: (any BlueStackSDK.MediationRewardedAdDelegate)? { get set }
-  @objc func show(from viewController: UIKit.UIViewController)
-}
-public protocol BiddingMediationAdLoader : AnyObject {
-  var delegate: (any BlueStackSDK.MediationAdLoadDelegate)? { get set }
-  func load(bidId: Swift.String)
-}
-@objc @objcMembers public class BiddingAdConfiguration : ObjectiveC.NSObject {
-  @objc final public let priority: Swift.Int
-  @objc final public let name: Swift.String
-  @objc final public let adapter: Swift.String
-  @objc final public let serverParameters: [Swift.String : Swift.String]
-  @objc public init(priority: Swift.Int, name: Swift.String, adapter: Swift.String, serverParameters: [Swift.String : Swift.String])
-  @objc deinit
-}
-@objc public protocol MediationBannerAdDelegate : BlueStackSDK.MediationAdDelegate {
-}
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objcMembers public class NativeAdAssetNames : ObjectiveC.NSObject {
-  @objc public static let title: Swift.String
-  @objc public static let mediaContainer: Swift.String
-  @objc public static let callToAction: Swift.String
-  @objc public static let icon: Swift.String
-  @objc deinit
-}
-public protocol BidderDelegate : AnyObject {
-  func onFinish(_ bidResponseInfo: BlueStackSDK.BidResponseInfo)
-}
-@objc @objcMembers public class MediationBannerAdConfiguration : BlueStackSDK.MediationAdConfiguration {
-  @objc final public let adSize: CoreFoundation.CGSize
-  @objc public init(adSize: CoreFoundation.CGSize, timeoutInMillis: Swift.Int, serverParameters: [Swift.String : Swift.String], localParameters: [Swift.String : Any]?, mediationPrivacyState: BlueStackSDK.MediationPrivacyState? = nil, biddingAdConfigurations: [BlueStackSDK.BiddingAdConfiguration]? = nil)
-  @objc deinit
-}
-@objc public protocol MediationNativeAdDelegate : BlueStackSDK.MediationAdDelegate {
-  @objc func onAdImpression()
-  @objc func onAdPaid(_ value: BlueStackSDK.MediationAdValue)
-}
-public protocol Bidder : AnyObject {
-  var delegate: (any BlueStackSDK.BidderDelegate)? { get set }
-  init(parameters: [Swift.String : Any])
-  func fetchBid(_ bidRequest: BlueStackSDK.BidRequest)
-  func destroy()
-}
-@objc public protocol MediationBannerAd : BlueStackSDK.MediationAd {
-  @objc weak var mediationAdDelegate: (any BlueStackSDK.MediationBannerAdDelegate)? { get set }
-  @objc var adView: UIKit.UIView { get }
-  @objc var preferredHeightInDp: CoreFoundation.CGFloat { get }
-}
-@objc @objcMembers public class MediationNativeAdConfiguration : BlueStackSDK.MediationAdConfiguration {
-  @objc final public let adChoicesPosition: BlueStackSDK.PreferredAdChoicePosition
-  @objc public init(adChoicesPosition: BlueStackSDK.PreferredAdChoicePosition, timeoutInMillis: Swift.Int, serverParameters: [Swift.String : Swift.String], localParameters: [Swift.String : Any]?, mediationPrivacyState: BlueStackSDK.MediationPrivacyState? = nil)
-  @objc deinit
-}
-@objc @objcMembers public class PartnerSDKInfo : ObjectiveC.NSObject {
-  @objc final public let name: Swift.String
-  @objc final public let version: Swift.String
-  @objc public init(name: Swift.String, version: Swift.String)
-  @objc deinit
+extension BlueStackSDK.PerfMediationRewardedAd : AdRenderKit.AdCreativeEventDelegate {
+  @objc dynamic public func onEvent(_ adCreativeEvent: AdRenderKit.AdCreativeEvent)
 }
 public class Bid {
   final public let id: Swift.String
@@ -411,11 +233,6 @@ public enum AdFormat {
     get
   }
 }
-@objc public protocol MediationAppOpenAdDelegate : BlueStackSDK.MediationAdDelegate {
-  @objc func onAdDisplay()
-  @objc func onAdFailedToDisplay(error: any Swift.Error)
-  @objc func onAdDismiss()
-}
 @objc public enum MediationAdValuePrecision : Swift.Int {
   case unknown = 0
   case estimated = 1
@@ -434,14 +251,6 @@ public enum AdFormat {
   @objc public init(value: Foundation.NSDecimalNumber, currencyCode: Swift.String, precision: BlueStackSDK.MediationAdValuePrecision)
   @objc deinit
 }
-@objc @objcMembers public class MediationAppOpenAdConfiguration : BlueStackSDK.MediationAdConfiguration {
-  @objc final public let appName: Swift.String
-  @objc final public let appIcon: Swift.String
-  @objc final public let actionText: Swift.String
-  @objc final public let advertisementTag: Swift.String
-  @objc public init(appName: Swift.String, appIcon: Swift.String, actionText: Swift.String, advertisementTag: Swift.String, serverParameters: [Swift.String : Swift.String], timeoutInMillis: Swift.Int, localParameters: [Swift.String : Any]?, mediationPrivacyState: BlueStackSDK.MediationPrivacyState? = nil, biddingAdConfigurations: [BlueStackSDK.BiddingAdConfiguration]? = nil)
-  @objc deinit
-}
 @objc public protocol MediationInterstitialAdDelegate : BlueStackSDK.MediationAdDelegate {
   @objc func onAdDisplay()
   @objc func onAdFailedToDisplay(error: any Swift.Error)
@@ -449,10 +258,6 @@ public enum AdFormat {
 }
 @objc public protocol MediationAdDelegate : ObjectiveC.NSObjectProtocol {
   @objc func onAdClicked()
-}
-@objc public protocol MediationAppOpenAd : BlueStackSDK.MediationAd {
-  @objc weak var mediationAdDelegate: (any BlueStackSDK.MediationAppOpenAdDelegate)? { get set }
-  @objc func show(from viewController: UIKit.UIViewController)
 }
 @objc @_inheritsConvenienceInitializers @objcMembers public class MediationInterstitialAdConfiguration : BlueStackSDK.MediationAdConfiguration {
   @objc override public init(serverParameters: [Swift.String : Swift.String], timeoutInMillis: Swift.Int, localParameters: [Swift.String : Any]?, mediationPrivacyState: BlueStackSDK.MediationPrivacyState? = nil, biddingAdConfigurations: [BlueStackSDK.BiddingAdConfiguration]? = nil)
@@ -496,6 +301,221 @@ extension BlueStackSDK.MediationAdConfiguration {
     @objc get
   }
   @objc public static func timeoutInMillis(from timeoutString: Swift.String?) -> Swift.Int
+}
+@objc public protocol MediationBannerAdDelegate : BlueStackSDK.MediationAdDelegate {
+}
+@objc public protocol MediationInterstitialAd : BlueStackSDK.MediationAd {
+  @objc weak var mediationAdDelegate: (any BlueStackSDK.MediationInterstitialAdDelegate)? { get set }
+  @objc func show(from viewController: UIKit.UIViewController)
+}
+@objc @objcMembers public class MediationBannerAdConfiguration : BlueStackSDK.MediationAdConfiguration {
+  @objc final public let adSize: CoreFoundation.CGSize
+  @objc public init(adSize: CoreFoundation.CGSize, timeoutInMillis: Swift.Int, serverParameters: [Swift.String : Swift.String], localParameters: [Swift.String : Any]?, mediationPrivacyState: BlueStackSDK.MediationPrivacyState? = nil, biddingAdConfigurations: [BlueStackSDK.BiddingAdConfiguration]? = nil)
+  @objc deinit
+}
+public typealias MediationAppOpenAdLoadCompletionHandler = ((any BlueStackSDK.MediationAppOpenAd)?, (any Swift.Error)?) -> Swift.Void
+public typealias MediationRewardedAdLoadCompletionHandler = ((any BlueStackSDK.MediationRewardedAd)?, (any Swift.Error)?) -> Swift.Void
+@objc public protocol MediationAdapter : ObjectiveC.NSObjectProtocol {
+  @objc func getPartnerSDKVersion() -> BlueStackSDK.PartnerSDKInfo
+  @objc func getAdapterVersion() -> Swift.String
+  @objc(loadAppOpenAdForMediationAppOpenAdConfiguration:completionHandler:) optional func loadAppOpenAd(for mediationAppOpenAdConfiguration: BlueStackSDK.MediationAppOpenAdConfiguration, completionHandler: @escaping BlueStackSDK.MediationAppOpenAdLoadCompletionHandler)
+  @objc(loadRewardedAdForMediationRewardedAdConfiguration:completionHandler:) optional func loadRewardedAd(for mediationRewardedAdConfiguration: BlueStackSDK.MediationRewardedAdConfiguration, completionHandler: @escaping BlueStackSDK.MediationRewardedAdLoadCompletionHandler)
+}
+@objc public protocol MediationBannerAd : BlueStackSDK.MediationAd {
+  @objc weak var mediationAdDelegate: (any BlueStackSDK.MediationBannerAdDelegate)? { get set }
+  @objc var adView: UIKit.UIView { get }
+  @objc var preferredHeightInDp: CoreFoundation.CGFloat { get }
+}
+public protocol MediationAdLoadDelegate : AnyObject {
+  func onSuccess(_ mediationAd: any BlueStackSDK.MediationAd)
+  func onFailure(_ error: any Swift.Error)
+}
+@objc public protocol MediationAd : ObjectiveC.NSObjectProtocol {
+}
+@_hasMissingDesignatedInitializers public class BidResponseInfo {
+  final public let timeoutInMillis: Swift.Int?
+  final public let startTimestamp: Swift.Int64
+  final public let endTimestamp: Swift.Int64
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class BidResponseSuccessInfo : BlueStackSDK.BidResponseInfo {
+  final public let bids: [BlueStackSDK.Bid]
+  final public let adLoader: (any BlueStackSDK.BiddingMediationAdLoader)?
+  public init(bids: [BlueStackSDK.Bid], adLoader: (any BlueStackSDK.BiddingMediationAdLoader)?, timeoutInMillis: Swift.Int?, startTimestamp: Swift.Int64, endTimestamp: Swift.Int64)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class BidResponseFailureInfo : BlueStackSDK.BidResponseInfo {
+  public struct ErrorCode {
+    public static let timeoutErrorCode: Swift.Int
+    public static let noBidErrorCode: Swift.Int
+  }
+  final public let error: any Swift.Error
+  final public let errorCode: Swift.Int
+  public init(error: any Swift.Error, errorCode: Swift.Int, timeoutInMillis: Swift.Int?, startTimestamp: Swift.Int64, endTimestamp: Swift.Int64)
+  @objc deinit
+}
+@objc(BLSMediationReward) public class MediationReward : ObjectiveC.NSObject {
+  @objc final public let amount: Foundation.NSNumber?
+  @objc final public let type: Swift.String?
+  public init(amount: Foundation.NSNumber?, type: Swift.String?)
+  @objc deinit
+}
+@objc public protocol MediationRewardedAdDelegate : BlueStackSDK.MediationAdDelegate {
+  @objc func onAdDisplay()
+  @objc func onAdFailedToDisplay(error: any Swift.Error)
+  @objc func onAdDismiss()
+  @objc func onRewardEarned(reward: BlueStackSDK.MediationReward?)
+}
+@objc public protocol MediationAppOpenAdDelegate : BlueStackSDK.MediationAdDelegate {
+  @objc func onAdDisplay()
+  @objc func onAdFailedToDisplay(error: any Swift.Error)
+  @objc func onAdDismiss()
+}
+public class BidRequest {
+  public enum ParamKeys {
+    public static let CONTENT_URL: Swift.String
+    public static let BANNER_AD_SIZE: Swift.String
+    public static let SUPPLY_CHAIN: Swift.String
+    public static let AD_LOAD_SERVICE: Swift.String
+  }
+  final public let placementID: Swift.String
+  final public let adFormat: BlueStackSDK.AdFormat
+  final public let privacy: BlueStackSDK.MediationPrivacyState?
+  final public let params: [Swift.String : Any]?
+  public init(placementID: Swift.String, adFormat: BlueStackSDK.AdFormat, privacy: BlueStackSDK.MediationPrivacyState? = nil, params: [Swift.String : Any]? = nil)
+  @objc deinit
+}
+extension BlueStackSDK.BidRequest {
+  public var contentUrl: Swift.String? {
+    get
+  }
+  public var supplyChain: Swift.String? {
+    get
+  }
+  public var bannerAdSize: CoreFoundation.CGSize? {
+    get
+  }
+  public var adLoadService: BlueStackSDK.AdLoadService? {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers @objcMembers public class MediationRewardedAdConfiguration : BlueStackSDK.MediationAdConfiguration {
+  @objc override public init(serverParameters: [Swift.String : Swift.String], timeoutInMillis: Swift.Int, localParameters: [Swift.String : Any]?, mediationPrivacyState: BlueStackSDK.MediationPrivacyState? = nil, biddingAdConfigurations: [BlueStackSDK.BiddingAdConfiguration]? = nil)
+  @objc deinit
+}
+@objc @objcMembers public class MediationAppOpenAdConfiguration : BlueStackSDK.MediationAdConfiguration {
+  @objc final public let appName: Swift.String
+  @objc final public let appIcon: Swift.String
+  @objc final public let actionText: Swift.String
+  @objc final public let advertisementTag: Swift.String
+  @objc public init(appName: Swift.String, appIcon: Swift.String, actionText: Swift.String, advertisementTag: Swift.String, serverParameters: [Swift.String : Swift.String], timeoutInMillis: Swift.Int, localParameters: [Swift.String : Any]?, mediationPrivacyState: BlueStackSDK.MediationPrivacyState? = nil, biddingAdConfigurations: [BlueStackSDK.BiddingAdConfiguration]? = nil)
+  @objc deinit
+}
+public class BidPrice {
+  final public let value: Swift.Double
+  final public let currency: Swift.String
+  public init(value: Swift.Double, currency: Swift.String)
+  @objc deinit
+}
+@objc public protocol MediationRewardedAd : BlueStackSDK.MediationAd {
+  @objc weak var mediationAdDelegate: (any BlueStackSDK.MediationRewardedAdDelegate)? { get set }
+  @objc func show(from viewController: UIKit.UIViewController)
+}
+@objc public protocol MediationAppOpenAd : BlueStackSDK.MediationAd {
+  @objc weak var mediationAdDelegate: (any BlueStackSDK.MediationAppOpenAdDelegate)? { get set }
+  @objc func show(from viewController: UIKit.UIViewController)
+}
+public protocol BiddingMediationAdLoader : AnyObject {
+  var delegate: (any BlueStackSDK.MediationAdLoadDelegate)? { get set }
+  func load(bidId: Swift.String)
+}
+@objc @objcMembers public class BiddingAdConfiguration : ObjectiveC.NSObject {
+  @objc final public let priority: Swift.Int
+  @objc final public let name: Swift.String
+  @objc final public let adapter: Swift.String
+  @objc final public let serverParameters: [Swift.String : Swift.String]
+  @objc public init(priority: Swift.Int, name: Swift.String, adapter: Swift.String, serverParameters: [Swift.String : Swift.String])
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objcMembers public class NativeAdAssetNames : ObjectiveC.NSObject {
+  @objc public static let title: Swift.String
+  @objc public static let mediaContainer: Swift.String
+  @objc public static let callToAction: Swift.String
+  @objc public static let icon: Swift.String
+  @objc deinit
+}
+public protocol BidderDelegate : AnyObject {
+  func onFinish(_ bidResponseInfo: BlueStackSDK.BidResponseInfo)
+}
+@objc public protocol MediationNativeAdDelegate : BlueStackSDK.MediationAdDelegate {
+  @objc func onAdImpression()
+  @objc func onAdPaid(_ value: BlueStackSDK.MediationAdValue)
+}
+public protocol Bidder : AnyObject {
+  var delegate: (any BlueStackSDK.BidderDelegate)? { get set }
+  init(parameters: [Swift.String : Any])
+  func fetchBid(_ bidRequest: BlueStackSDK.BidRequest)
+  func destroy()
+}
+@objc @objcMembers public class MediationNativeAdConfiguration : BlueStackSDK.MediationAdConfiguration {
+  @objc final public let adChoicesPosition: BlueStackSDK.PreferredAdChoicePosition
+  @objc public init(adChoicesPosition: BlueStackSDK.PreferredAdChoicePosition, timeoutInMillis: Swift.Int, serverParameters: [Swift.String : Swift.String], localParameters: [Swift.String : Any]?, mediationPrivacyState: BlueStackSDK.MediationPrivacyState? = nil)
+  @objc deinit
+}
+@objc @objcMembers public class PartnerSDKInfo : ObjectiveC.NSObject {
+  @objc final public let name: Swift.String
+  @objc final public let version: Swift.String
+  @objc public init(name: Swift.String, version: Swift.String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(BLSRewardedAd) final public class RewardedAd : ObjectiveC.NSObject, BlueStackSDK.FullScreenDisplayableAd {
+  @objc final public var isReady: Swift.Bool {
+    @objc get
+  }
+  @objc final public var placementID: Swift.String {
+    get
+  }
+  @objc final public var viewController: UIKit.UIViewController?
+  @objc final public var delegate: (any BlueStackSDK.RewardedAdDelegate)?
+  @objc final public var fullScreenDelegate: (any BlueStackSDK.FullScreenDelegate)?
+  @objc convenience public init(placementID: Swift.String)
+  @objc final public func load(requestOptions: BlueStackSDK.RequestOptions?)
+  @objc final public func load()
+  @objc final public func show(fromRootViewController rootViewController: UIKit.UIViewController?)
+  @objc deinit
+}
+@objc public enum Gender : Swift.Int {
+  case unknown
+  case male
+  case female
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @objcMembers public class RequestOptions : ObjectiveC.NSObject {
+  public var age: Swift.Int?
+  @objc public var location: CoreLocation.CLLocation?
+  public var gender: BlueStackSDK.Gender?
+  @objc public var keyword: Swift.String?
+  @objc public var contentUrl: Swift.String?
+  @objc public var consentFlag: Swift.Int
+  public init(age: Swift.Int? = nil, location: CoreLocation.CLLocation? = nil, gender: BlueStackSDK.Gender? = nil, keyword: Swift.String? = nil, contentUrl: Swift.String? = nil, consentFlag: Swift.Int = 0)
+  @objc public init(age: Foundation.NSNumber?, location: CoreLocation.CLLocation?, gender: BlueStackSDK.Gender, keyword: Swift.String?, contentUrl: Swift.String?)
+  @objc deinit
+}
+public typealias InitializationCompletionHandler = (BlueStackSDK.InitializationStatus) -> Swift.Void
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(BLSMobileAds) final public class MobileAds : ObjectiveC.NSObject {
+  @objc public static func sharedInstance() -> BlueStackSDK.MobileAds
+  @objc final public func getVersion() -> Swift.String
+  @objc final public var initializationStatus: BlueStackSDK.InitializationStatus {
+    @objc get
+  }
+  @objc final public func initialize(appID: Swift.String, completion: @escaping BlueStackSDK.InitializationCompletionHandler)
+  @objc final public func isInitialized() -> Swift.Bool
+  @objc(setDebugModeEnabled:) final public func setDebugMode(enabled: Swift.Bool)
+  @objc deinit
 }
 @_hasMissingDesignatedInitializers @objc(BLSInterstitialAd) final public class InterstitialAd : ObjectiveC.NSObject, BlueStackSDK.FullScreenDisplayableAd {
   @objc final public var isReady: Swift.Bool {
@@ -610,6 +630,10 @@ extension BlueStackSDK.AdServer {
   @objc(rewardedAd:didFailedToLoadWithError:) func onAdFailedToLoad(_ ad: BlueStackSDK.RewardedAd, _ error: any Swift.Error)
   @objc(rewardedAd:didEarnedReward:) func onRewardEarned(_ ad: BlueStackSDK.RewardedAd, _ reward: BlueStackSDK.Reward?)
 }
+public protocol AdEventTracker : AnyObject {
+  func sendClickEvent()
+  func sendImpressionEvent()
+}
 @objc @_hasMissingDesignatedInitializers @objcMembers public class DispatcherConfiguration : ObjectiveC.NSObject, Swift.Codable {
   @objc final public let appid: Swift.Int
   @objc final public let appName: Swift.String?
@@ -641,30 +665,6 @@ extension BlueStackSDK.DispatcherConfiguration : MobileAdsUtilities.HTTPResponse
 }
 extension BlueStackSDK.DispatcherConfiguration {
   @objc convenience dynamic public init(appId: Swift.Int, expireDate: Foundation.Date? = nil, adapterInitConfigs: [BlueStackSDK.AdapterInitConfig]? = nil)
-}
-@objc @_hasMissingDesignatedInitializers @objcMembers public class PerfMediationRewardedAd : ObjectiveC.NSObject {
-  @objc public var mediationAdDelegate: (any BlueStackSDK.MediationRewardedAdDelegate)?
-  @objc deinit
-}
-extension BlueStackSDK.PerfMediationRewardedAd : BlueStackSDK.MediationRewardedAd {
-  @objc dynamic public func show(from viewController: UIKit.UIViewController)
-}
-extension BlueStackSDK.PerfMediationRewardedAd : AdRenderKit.AdCreativeEventDelegate {
-  @objc dynamic public func onEvent(_ adCreativeEvent: AdRenderKit.AdCreativeEvent)
-}
-@objc @_hasMissingDesignatedInitializers @objcMembers public class PerfMediationAppOpenAd : ObjectiveC.NSObject {
-  @objc public var mediationAdDelegate: (any BlueStackSDK.MediationAppOpenAdDelegate)?
-  @objc deinit
-}
-extension BlueStackSDK.PerfMediationAppOpenAd : BlueStackSDK.MediationAppOpenAd {
-  @objc dynamic public func show(from viewController: UIKit.UIViewController)
-}
-extension BlueStackSDK.PerfMediationAppOpenAd : AdRenderKit.AdCreativeEventDelegate {
-  @objc dynamic public func onEvent(_ adCreativeEvent: AdRenderKit.AdCreativeEvent)
-}
-public protocol AdEventTracker : AnyObject {
-  func sendClickEvent()
-  func sendImpressionEvent()
 }
 @objc @_hasMissingDesignatedInitializers @objcMembers public class CappingState : ObjectiveC.NSObject, Swift.Codable {
   @objc(cappingPeriodDelay) public var __cappingPeriodDelay: Foundation.NSNumber? {

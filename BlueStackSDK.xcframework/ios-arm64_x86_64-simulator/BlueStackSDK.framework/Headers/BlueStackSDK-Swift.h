@@ -1054,12 +1054,12 @@ SWIFT_CLASS("_TtC12BlueStackSDK23PerfMediationRewardedAd")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
-@interface PerfMediationRewardedAd (SWIFT_EXTENSION(BlueStackSDK)) <MediationRewardedAd>
-- (void)showFrom:(UIViewController * _Nonnull)viewController;
-@end
-
 @interface PerfMediationRewardedAd (SWIFT_EXTENSION(BlueStackSDK)) <AdCreativeEventDelegate>
 - (void)onEvent:(AdCreativeEvent * _Nonnull)adCreativeEvent;
+@end
+
+@interface PerfMediationRewardedAd (SWIFT_EXTENSION(BlueStackSDK)) <MediationRewardedAd>
+- (void)showFrom:(UIViewController * _Nonnull)viewController;
 @end
 
 SWIFT_CLASS("_TtC12BlueStackSDK9Placement")
@@ -2267,12 +2267,12 @@ SWIFT_CLASS("_TtC12BlueStackSDK23PerfMediationRewardedAd")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
-@interface PerfMediationRewardedAd (SWIFT_EXTENSION(BlueStackSDK)) <MediationRewardedAd>
-- (void)showFrom:(UIViewController * _Nonnull)viewController;
-@end
-
 @interface PerfMediationRewardedAd (SWIFT_EXTENSION(BlueStackSDK)) <AdCreativeEventDelegate>
 - (void)onEvent:(AdCreativeEvent * _Nonnull)adCreativeEvent;
+@end
+
+@interface PerfMediationRewardedAd (SWIFT_EXTENSION(BlueStackSDK)) <MediationRewardedAd>
+- (void)showFrom:(UIViewController * _Nonnull)viewController;
 @end
 
 SWIFT_CLASS("_TtC12BlueStackSDK9Placement")
